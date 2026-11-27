@@ -12,38 +12,38 @@ export const CharactersSection: React.FC<CharactersSectionProps> = ({
   onSelectCharacter,
 }) => {
   return (
-    <section id="characters" className="py-16 sm:py-20 bg-[#FFFDF7]">
+    <section id="characters" className="py-16 sm:py-20 bg-transparent">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-10 sm:mb-12">
+        <div className="max-w-2xl mb-10 sm:mb-12 rounded-[24px] bg-[#FFFDF7]/88 backdrop-blur-sm p-6 sm:p-7 storybook-shadow border border-[#4A3F35]/8">
           <p className="text-sm font-medium text-[#9A5B6B] mb-2">
-            01 · 캐릭터 도감
+            01 · 먼작귀 도감
           </p>
           <h2 className="font-display text-3xl sm:text-4xl text-[#4A3F35] tracking-tight text-balance">
-            개성 넘치는 여섯 친구들의 프로필
+            먼가 작고 귀여운 녀석들
           </h2>
           <p className="mt-3 text-base text-[#6E5E53] leading-relaxed">
-            카드를 클릭하면 각 캐릭터의 성격, 사용 무기, 대표 명대사 말풍선을 보고 소장 중인 짤로 이미지도 바꿀 수 있어요.
+            카드를 누르면 성격과 사용 무기, 대표 명대사를 확인하고 원하는 짤로 이미지도 바꿀 수 있어요.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {characters.map((character) => (
             <button
               key={character.id}
               type="button"
               onClick={() => onSelectCharacter(character)}
               aria-label={`${character.name} 상세 정보 보기`}
-              className="group text-left w-full rounded-[24px] bg-white p-6 storybook-shadow hover:storybook-shadow-hover border border-[#4A3F35]/8 transition-all duration-200 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B61] cursor-pointer flex flex-col justify-between"
+              className="group text-left w-full rounded-[24px] bg-white/95 backdrop-blur-xs p-5 storybook-shadow hover:storybook-shadow-hover border border-[#4A3F35]/8 transition-all duration-200 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C93B61] cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div
-                  className="w-full aspect-square max-h-60 rounded-[18px] overflow-hidden mb-5"
+                  className="w-full aspect-[4/3] rounded-[18px] overflow-hidden mb-4 p-2 flex items-center justify-center"
                   style={{ backgroundColor: character.surfaceTint }}
                 >
                   <CharacterPortrait
                     character={character}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
-                    fallbackClassName="w-32 h-32"
+                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+                    fallbackClassName="w-28 h-28"
                   />
                 </div>
 

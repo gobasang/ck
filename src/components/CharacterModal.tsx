@@ -109,10 +109,10 @@ export const CharacterModal: React.FC<CharacterModalProps> = ({
           </div>
 
           <div
-            className="w-44 h-44 rounded-[24px] overflow-hidden mb-3 border border-[#4A3F35]/10"
+            className="w-60 aspect-[4/3] rounded-[24px] overflow-hidden mb-3 p-2 border border-[#4A3F35]/10 flex items-center justify-center"
             style={{ backgroundColor: character.surfaceTint }}
           >
-            <CharacterPortrait character={character} className="w-full h-full object-cover" />
+            <CharacterPortrait character={character} className="w-full h-full object-contain" />
           </div>
 
           <input

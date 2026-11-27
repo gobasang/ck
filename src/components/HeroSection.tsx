@@ -16,21 +16,21 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FFEBF0]/65 via-[#FFFDF7] to-[#FFFDF7] py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FFEBF0]/35 via-transparent to-transparent py-12 sm:py-16 lg:py-20"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
+        <div className="lg:col-span-6 space-y-5 text-center lg:text-left rounded-[28px] bg-[#FFFDF7]/85 backdrop-blur-sm p-6 sm:p-8 storybook-shadow border border-[#4A3F35]/8">
           <p className="text-sm font-medium text-[#8C6E63]">
-            작고 귀여운 녀석들의 작은 세상 · 동화책 아카이브
+            먼가 작고 귀여운 녀석 · 먼작귀 팬 아카이브
           </p>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.18] tracking-tight text-[#4A3F35] text-balance">
-            작지만 용감한 매일,
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.2] tracking-tight text-[#4A3F35] text-balance">
+            작고 하찮지만 용감해,
             <br />
-            치이카와 친구들을 만나요
+            먼작귀 친구들을 만나요
           </h1>
           <p className="text-base sm:text-lg leading-relaxed text-[#6E5E53] max-w-xl mx-auto lg:mx-0">
-            함께 풀을 뽑고, 따뜻한 라멘을 나누어 먹으며 크고 작은 모험을 이겨 내는
-            사랑스러운 친구들의 이야기와 명장면을 한곳에 담았습니다.
+            제초와 토벌로 보수를 벌어 소소한 간식을 나누어 먹고, 크고 작은 위기
+            속에서도 서로를 지켜 내는 &apos;먼가 작고 귀여운 녀석&apos;들의 이야기를 담았습니다.
           </p>
           <div className="pt-2 flex justify-center lg:justify-start">
             <button
@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
               <div className="aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-[#FFEBF0]">
                 <img
                   src={HERO_IMAGE_URL}
-                  alt="치이카와, 하치와레, 우사기가 클로버 언덕 위에서 함께 웃고 있는 동화책 일러스트"
+                  alt="먼작귀의 치이카와, 하치와레, 우사기가 풀밭에서 함께 웃고 있는 일러스트"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
                   className="w-full h-full object-cover"

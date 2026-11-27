@@ -169,6 +169,35 @@ export const CharacterIllustration: React.FC<CharacterIllustrationProps> = ({ id
           <path d="M35 107 Q70 120 105 107" fill="none" stroke="#8FB996" strokeWidth="7" strokeLinecap="round" />
         </svg>
       );
+
+    case 'shisa':
+      return (
+        <svg viewBox="0 0 140 140" className={className} role="img" aria-label="시사 일러스트">
+          <circle cx="38" cy="46" r="14" fill="#F4A261" stroke="#4A3F35" strokeWidth="3.2" />
+          <circle cx="102" cy="46" r="14" fill="#F4A261" stroke="#4A3F35" strokeWidth="3.2" />
+          <circle cx="70" cy="76" r="44" fill="#FFF2D6" stroke="#4A3F35" strokeWidth="3.2" />
+          <path d="M40 52 Q70 36 100 52" fill="none" stroke="#F4A261" strokeWidth="7" strokeLinecap="round" />
+          <circle cx="53" cy="74" r="4.6" fill="#4A3F35" />
+          <circle cx="87" cy="74" r="4.6" fill="#4A3F35" />
+          <ellipse cx="42" cy="84" rx="7.5" ry="4.5" fill="#FF8FAB" opacity="0.55" />
+          <ellipse cx="98" cy="84" rx="7.5" ry="4.5" fill="#FF8FAB" opacity="0.55" />
+          <path d="M60 85 Q70 93 80 85" fill="none" stroke="#4A3F35" strokeWidth="2.8" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'kani':
+      return (
+        <svg viewBox="0 0 140 140" className={className} role="img" aria-label="카니 일러스트">
+          <circle cx="42" cy="36" r="10" fill="#F28482" stroke="#4A3F35" strokeWidth="3" />
+          <circle cx="98" cy="36" r="10" fill="#F28482" stroke="#4A3F35" strokeWidth="3" />
+          <circle cx="70" cy="78" r="44" fill="#FFE8E6" stroke="#4A3F35" strokeWidth="3.2" />
+          <circle cx="54" cy="74" r="4.6" fill="#4A3F35" />
+          <circle cx="86" cy="74" r="4.6" fill="#4A3F35" />
+          <ellipse cx="42" cy="84" rx="7.5" ry="4.5" fill="#FF8FAB" opacity="0.55" />
+          <ellipse cx="98" cy="84" rx="7.5" ry="4.5" fill="#FF8FAB" opacity="0.55" />
+          <path d="M62 84 Q66 89 70 84 Q74 89 78 84" fill="none" stroke="#4A3F35" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
   }
 };
 

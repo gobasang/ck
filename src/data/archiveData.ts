@@ -1,4 +1,12 @@
-export type CharacterId = 'chiikawa' | 'hachiware' | 'usagi' | 'momonga' | 'kurimanju' | 'rakko';
+export type CharacterId =
+  | 'chiikawa'
+  | 'hachiware'
+  | 'usagi'
+  | 'momonga'
+  | 'kurimanju'
+  | 'rakko'
+  | 'shisa'
+  | 'kani';
 
 export interface CharacterProfile {
   id: CharacterId;
@@ -15,7 +23,8 @@ export interface CharacterProfile {
   quotes: string[];
 }
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_storybook_trio_1795763335045.jpg';
+export const HERO_IMAGE_URL = '/images/히어로.png';
+export const SITE_BACKGROUND_URL = '/images/배경.jpeg';
 
 export type WorldviewTabId = 'subjugation' | 'weeding' | 'ranking';
 
@@ -36,118 +45,126 @@ export interface WorldviewGuide {
   rows: WorldviewRow[];
 }
 
-export type GalleryCategory = 'scene' | 'goods';
-
-export interface GalleryItem {
-  id: string;
-  category: GalleryCategory;
-  categoryLabel: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  imageUrl: string;
-  meta: string;
-  toneBg: string;
-}
-
-export interface GuestbookEntry {
-  id: string;
-  nickname: string;
-  favoriteCharacterId: CharacterId;
-  message: string;
-  createdAt: string;
-}
-
 export const CHARACTERS: CharacterProfile[] = [
   {
     id: 'chiikawa',
     name: '치이카와',
-    subName: '작고 소중한 녀석',
+    subName: '울보지만 씩씩한 주인공',
     birthday: '5월 1일',
     weapon: '핑크 사스마타',
-    personality: '겁이 많고 눈물도 많지만 친구를 지킬 땐 용기를 내는 다정한 성격',
-    shortDesc: '말보다는 행동과 작은 외침으로 감정을 전하며 매일 열심히 살아가요.',
+    personality: '겁이 많고 눈물도 잦지만 소중한 친구를 지킬 땐 용기를 내는 다정한 성격',
+    shortDesc: '말 대신 작은 외침과 표정으로 마음을 전하며, 제초 검정 5급 합격을 목표로 열심히 살아가요.',
     fullStory:
-      '항상 조금씩 두근거리며 긴장하지만, 맛있는 간식과 친구들이 함께라면 금세 미소를 짓는 작은 친구입니다. 제초 검정 5급에 합격하기 위해 틈틈이 공부하는 노력파이기도 해요.',
+      "무차우마 요구르트 경품에 당첨돼 얻은 하얀 집에서 살아가는 '먼가 작고 귀여운 녀석'입니다. 작은 일에도 금세 눈물이 그렁그렁해지지만, 수차례 낙방에도 포기하지 않고 제초 5급에 도전할 만큼 심지가 단단해요.",
     accentColor: '#FF8FAB',
     surfaceTint: '#FFF4F7',
-    imageUrl: '/src/assets/images/char_chiikawa_portrait_1795763334689.jpg',
-    quotes: ['와아...!', '으아앙...!', '야다... 무서워!', '이얏호~!'],
+    imageUrl: '/images/치이카와.png',
+    quotes: ['와아...!', '으아앙...!', '안 돼... 무서워!', '야호~!'],
   },
   {
     id: 'hachiware',
     name: '하치와레',
-    subName: '다정한 파란 귀 친구',
+    subName: '말 잘하는 단짝 친구',
     birthday: '5월 1일',
-    weapon: '블루 사스마타',
-    personality: '밝고 낙천적이며 친구들의 마음을 가장 먼저 헤아리는 수다쟁이',
-    shortDesc: '동굴 집에서 살지만 직접 요리를 해 먹으며 소박한 하루를 즐겨요.',
+    weapon: '파란 사스마타',
+    personality: '긍정적이고 수다스러우며 친구의 감정을 가장 먼저 헤아리는 다정한 성격',
+    shortDesc: '동굴 집에서 직접 요리를 해 먹으며, 늘 "어떻게든 되라!"를 외치는 낙천가예요.',
     fullStory:
-      '치이카와와 우사기의 말을 통역해 주듯 늘 곁에서 대화를 이끌어 주는 든든한 단짝입니다. 어려운 일이 생겨도 특유의 긍정적인 주문으로 용기를 북돋아 줘요.',
+      '치이카와·우사기와 달리 또박또박 말을 하며 친구들의 속마음을 이어 주는 소중한 단짝입니다. 제초 검정 5급에 먼저 합격해 치이카와에게 파란 리본을 선물하고 응원해 주며, 아끼는 카메라로 추억을 기록해요.',
     accentColor: '#7CC6FE',
     surfaceTint: '#F2F9FF',
-    imageUrl: '/src/assets/images/char_hachiware_portrait_1795763334821.jpg',
-    quotes: ['어떻게든 돼라!', '이거... 굉장해!', '괜찮아, 우리 함께야!', '사진 찍자!'],
+    imageUrl: '/images/하치와레.png',
+    quotes: ['어떻게든 되라~!', '이거... 굉장해!', '괜찮아, 우리 함께잖아!', '사진 찍자!'],
   },
   {
     id: 'usagi',
     name: '우사기',
-    subName: '자유분방한 에너지왕',
+    subName: '자유분방 에이스',
     birthday: '1월 22일',
-    weapon: '양끝 화약 막대',
-    personality: '어디로 튈지 모르는 천진난만함과 뛰어난 전투 센스를 지닌 무드메이커',
-    shortDesc: '특유의 우렁찬 함성과 함께 나타났다가 맛있는 음식을 보면 바로 돌진해요.',
+    weapon: '양끝 폭죽 막대',
+    personality: '어디로 튈지 모르는 천진난만함과 위기에서 빛나는 순발력을 지닌 괴짜',
+    shortDesc: '특유의 우렁찬 기합과 함께 나타나며, 제초 검정 2급을 보유한 숨은 실력자예요.',
     fullStory:
-      '말은 적지만 가장 위기의 순간에 번뜩이는 순발력으로 친구들을 구해 주는 의외의 에이스입니다. 이미 제초 검정 3급을 보유한 숨은 실력자예요.',
+      '말보다 기합 소리로 소통하며 맛있어 보이는 음식을 보면 거침없이 달려듭니다. 이미 제초 검정 3급을 넘어 2급까지 합격한 실력자이자, 위기의 토벌 현장에서 가장 빠르게 활로를 열어 주는 믿음직한 친구예요.',
     accentColor: '#FFD166',
     surfaceTint: '#FFFBEB',
-    imageUrl: '/src/assets/images/char_usagi_portrait_1795763336709.jpg',
+    imageUrl: '/images/우사기.png',
     quotes: ['우라!', '야하!', '하아?!', '푸루루루!'],
   },
   {
     id: 'momonga',
     name: '모몽가',
-    subName: '귀여움 어필 대장',
+    subName: '뻔뻔한 귀여움 어필러',
     birthday: '알 수 없음',
     weapon: '날다람쥐 활공',
-    personality: '제멋대로이고 뻔뻔하지만 미워할 수 없는 애교와 먹성을 지닌 캐릭터',
-    shortDesc: '항상 주변 친구들에게 귀여워해 달라며 떼를 쓰고 맛있는 걸 탐내요.',
+    personality: '제멋대로에 욕심도 많지만, 미워할 수 없게 귀여운 척을 내세우는 마이웨이',
+    shortDesc: '누구에게나 당당히 "귀여워해 줘!"를 외치며 맛있는 간식과 칭찬을 요구해요.',
     fullStory:
-      '포동포동한 꼬리와 큰 눈으로 시선을 사로잡으며, 언제나 당당하게 맛있는 간식과 칭찬을 요구합니다. 가끔 엉뚱한 행동으로 주변을 당황시키지만 묘하게 중독적인 매력이 있어요.',
+      '폭신한 꼬리와 큰 눈으로 시선을 단숨에 사로잡은 뒤, 당연하다는 듯 먹을 것을 뺏거나 칭찬을 조릅니다. 기묘한 과거와 달리 한없이 철없어 보이지만, 고서점 카니에게 게 집게 머리띠를 건넨 뒤 함께 일상을 보내요.',
     accentColor: '#C5B4E3',
     surfaceTint: '#F8F5FD',
-    imageUrl: '/src/assets/images/char_momonga_portrait_1795763336414.jpg',
-    quotes: ['귀여워해 줘!', '이거 내놔!', '보여줘 봐!', '칭찬해 줘!'],
+    imageUrl: '/images/모몽가.png',
+    quotes: ['귀여워해 줘!', '이거 내놔!', '똑바로 봐!', '칭찬해 줘!'],
   },
   {
     id: 'kurimanju',
     name: '쿠리만주',
-    subName: '안주 감별 미식가',
+    subName: '한 잔의 여유 미식가',
     birthday: '알 수 없음',
-    weapon: '한 모금 뒤의 감탄',
-    personality: '말수가 적고 과묵하지만 누구보다 맛있는 식사와 휴식을 즐길 줄 아는 선배',
-    shortDesc: '자격증을 따고 한 잔 마신 뒤 내뱉는 깊은 감탄사가 트레이드마크예요.',
+    weapon: '주류 자격증 & 안주',
+    personality: '과묵하지만 맛있는 안주와 시원한 한 모금을 진심으로 즐길 줄 아는 어른스러운 선배',
+    shortDesc: '주류 자격증을 따고 한 잔 마신 뒤 내뱉는 깊은 "하아~!"가 트레이드마크예요.',
     fullStory:
-      '가끔 후배들에게 맛있는 간식이나 따끈한 안주를 툭 건네주는 듬직한 어른스러운 매력을 지녔습니다. 요리와 음료 조합에 진심인 진정한 미식가예요.',
+      '말수는 적지만 후배들에게 따뜻한 안주나 맛있는 간식을 툭 건네주는 다정한 면모가 있습니다. 술을 마시기 위해 자격증까지 취득했을 만큼 식사와 음료 조합에 진심인 진정한 미식가예요.',
     accentColor: '#D4A373',
     surfaceTint: '#FDF8F2',
-    imageUrl: '/src/assets/images/char_kurimanju_portrait_1795763337117.jpg',
-    quotes: ['하아~...', '크으~!', '한 입 먹어봐.', '딱 좋군.'],
+    imageUrl: '/images/쿠리만쥬.png',
+    quotes: ['하아~...', '크으~!', '자, 한 입 먹어.', '바로 이 맛이지.'],
   },
   {
     id: 'rakko',
     name: '랏코',
-    subName: '동경받는 랭커 선배',
+    subName: '최상위 토벌 랭커 선배',
     birthday: '알 수 없음',
-    weapon: '전용 단검과 망토',
-    personality: '토벌 랭킹 최상위권의 실력자이자 단것을 좋아하는 반전 매력의 영웅',
-    shortDesc: '강인한 실력과 달리 파르페나 푸딩 앞에서는 얼굴이 사르르 녹아요.',
+    weapon: '단검과 랭커 망토',
+    personality: '모두가 우러러보는 최강급 실력자이자 달콤한 디저트 앞에서는 무장해제되는 선배',
+    shortDesc: '토벌 랭킹 최상위 실력자이지만, 킷사텐의 파르페와 푸딩 앞에서는 표정이 사르르 녹아요.',
     fullStory:
-      '치이카와와 하치와레가 동경하는 최고의 토벌 랭커입니다. 위험한 현장에서도 침착하게 동료들을 이끌지만, 임무가 끝나면 디저트 카페에서 달콤한 휴식을 즐깁니다.',
+      '치이카와와 하치와레의 영웅이자 수많은 토벌꾼들의 동경 대상입니다. 멋진 차를 몰고 다니며 후배들에게 진심으로 노하우를 전수해 주고, 임무를 마친 뒤에는 달콤한 디저트로 피로를 풀어요.',
     accentColor: '#8FB996',
     surfaceTint: '#F4FAF5',
-    imageUrl: '/src/assets/images/char_rakko_portrait_1795763337016.jpg',
-    quotes: ['토벌이닷!', '달콤한 게 최고야.', '포기하지 마라!', '단련이 답이다.'],
+    imageUrl: '/images/랏코.png',
+    quotes: ['토벌 시작이다!', '파르페가 최고야.', '단련을 게을리하지 마!', '좋아, 가자!'],
+  },
+  {
+    id: 'shisa',
+    name: '시사',
+    subName: '로우 라멘집 슈퍼 알바',
+    birthday: '알 수 없음',
+    weapon: '슈퍼 알바 자격증',
+    personality: '성실하고 예의 바르며 배움의 기쁨을 아는 씩씩하고 따뜻한 노력파',
+    shortDesc: "난관인 슈퍼 알바 자격증을 따고 라멘집 '로우(郎)'에서 스승님을 모시며 일해요.",
+    fullStory:
+      '오키나와 사자상 시사를 닮은 귀여운 모습으로, 스승님이라 부르는 라멘 갑옷씨를 진심으로 존경합니다. 사타안다기와 산핀차를 좋아하며, 손님들에게 늘 밝고 공손한 인사를 건네는 성실한 알바생이에요.',
+    accentColor: '#F4A261',
+    surfaceTint: '#FFF6EE',
+    imageUrl: '/images/시사.png',
+    quotes: ['와사~!', '사타안다기~!', '열심히 일하겠습니다!', '스승님!'],
+  },
+  {
+    id: 'kani',
+    name: '카니',
+    subName: '다정한 고서점 주인',
+    birthday: '알 수 없음',
+    weapon: '게 집게 머리띠',
+    personality: '차분하고 상냥하며 제멋대로인 모몽가까지 묵묵히 챙겨 주는 배려 깊은 성격',
+    shortDesc: '헌책방을 운영하며, 모몽가가 건네준 게 집게 머리띠를 소중히 쓰고 다니는 다정한 친구예요.',
+    fullStory:
+      '고서점을 꾸리며 책을 좋아하는 소소한 일상을 보냅니다. 모몽가에게 게 집게 머리띠를 선물받은 뒤부터 함께 어울리게 되었으며, 까탈스러운 모몽가의 요구에도 다정하게 웃으며 받아 주는 마음 넓은 친구예요.',
+    accentColor: '#F28482',
+    surfaceTint: '#FFF3F2',
+    imageUrl: '/images/카니.png',
+    quotes: ['카니 카니~', '재밌는 책 들어왔어요!', '같이 나눠 먹자!', '고마워!'],
   },
 ];
 
@@ -155,136 +172,43 @@ export const WORLDVIEW_GUIDES: WorldviewGuide[] = [
   {
     id: 'subjugation',
     label: '토벌',
-    subtitle: '작지만 용감한 일상 임무',
+    subtitle: '위험하지만 큰 보수를 받는 의뢰',
     description:
-      '마을 주변에 나타나는 말썽꾸러기 괴수들을 사스마타나 각자의 무기로 물리치는 일입니다. 혼자서 맞서기 버거울 땐 친구들과 힘을 합쳐 협동 토벌에 나서며, 성공하면 짭짤한 보수와 함께 큰 성취감을 얻어요.',
-    highlightTip: '난이도가 높은 토벌일수록 보수가 크지만, 무리하지 않고 호흡을 맞추는 것이 가장 중요해요.',
-    tableTitle: '토벌 임무 등급 및 보수 안내',
+      '갑옷씨의 의뢰를 받아 마을 주변에 나타나는 말썽꾸러기 괴이를 사스마타나 각자의 무기로 물리치는 일입니다. 혼자서는 위험할 때도 많아 친구들과 협동해 맞서며, 도중에 너무 무서우면 포기할 수도 있지만 그만큼 보수는 줄어들어요.',
+    highlightTip: '먼작귀 세계의 토벌은 마냥 가볍지 않아요. 방심하면 큰일 나지만, 친구와 마음을 맞추면 작은 힘도 빛을 발합니다.',
+    tableTitle: '토벌 의뢰 유형과 특징',
     rows: [
-      { grade: '초급 임무', task: '작은 딱정벌레·말썽쟁이 퇴치', reward: '500 보수', note: '입문자 추천' },
-      { grade: '중급 임무', task: '무리 지은 숲속 괴수 토벌', reward: '2,400 보수', note: '2~3인 협동' },
-      { grade: '상급 임무', task: '거대 키메라 수색 및 토벌', reward: '8,500 보수', note: '랭커 선배 동행 권장' },
+      { grade: '소형 괴이 토벌', task: '작은 벌레·말썽꾸러기 물리치기', reward: '기본 보수', note: '입문자도 도전' },
+      { grade: '협동 토벌', task: '친구와 사스마타 호흡 맞추기', reward: '쏠쏠한 보수', note: '치이카와·하치와레' },
+      { grade: '고난도 토벌', task: '거대하고 기묘한 키메라 상대', reward: '고액 보수', note: '랏코 등 랭커 활약' },
     ],
   },
   {
     id: 'weeding',
-    label: '제초',
-    subtitle: '차곡차곡 쌓는 성실함의 기록',
+    label: '제초 · 알바',
+    subtitle: '차곡차곡 모으는 성실한 일상 노동',
     description:
-      '들판과 언덕에 자라난 잡초를 정성껏 뽑아 정리하는 노동입니다. 전투에 익숙하지 않은 작은 친구들도 안전하게 보수를 벌 수 있는 소중한 일과이며, 제초 검정 자격증을 취득하면 같은 넓이를 정리해도 더 높은 보수를 받을 수 있어요.',
-    highlightTip: '운이 좋으면 뿌리 깊은 행운의 풀이나 달콤한 싹을 발견해 보너스를 받기도 해요.',
-    tableTitle: '제초 검정 자격증별 혜택',
+      '전투가 무섭거나 위험을 피하고 싶을 때 선택할 수 있는 대표적인 생계 활동입니다. 들판의 잡초를 뽑거나 공장에서 스티커를 붙이며 차근차근 보수를 모으고, 제초 검정 자격증을 따면 같은 일을 해도 더 높은 수당을 받아요.',
+    highlightTip: '치이카와가 5급 시험에서 아쉽게 떨어졌을 때도 하치와레와 우사기의 응원이 큰 힘이 되었으며, 우사기는 2급까지 합격한 실력자예요.',
+    tableTitle: '제초 검정 등급과 일상 노동',
     rows: [
-      { grade: '자격 미보유', task: '기본 구역 잡초 뽑기', reward: '기본 단가 100%', note: '누구나 참여 가능' },
-      { grade: '제초 검정 5급', task: '일반 초원 및 언덕 구역', reward: '수당 +20% 가산', note: '치이카와·하치와레 목표' },
-      { grade: '제초 검정 3급', task: '특수 식생·고난도 구역', reward: '수당 +50% 가산', note: '우사기 보유 자격' },
+      { grade: '일반 제초·알바', task: '지정 구역 잡초 뽑기·스티커 붙이기', reward: '기본 수당', note: '자격증 없이 참여' },
+      { grade: '제초 검정 5급', task: '초급 검정 합격 후 제초 구역 확장', reward: '수당 우대', note: '하치와레 합격·치이카와 도전' },
+      { grade: '제초 검정 2급', task: '고난도 식생까지 능숙히 정리', reward: '높은 수당', note: '우사기 보유 등급' },
     ],
   },
   {
     id: 'ranking',
-    label: '랭킹',
-    subtitle: '노력과 실력을 비추는 작은 별표',
+    label: '자격증 · 행복',
+    subtitle: '자격과 노력이 이어지는 작은 기쁨',
     description:
-      '토벌 실적과 제초 검정, 각종 자격 취득을 종합해 마을 게시판에 기록되는 명예 지표입니다. 랭킹 상위권에 오르면 모두의 선망을 받는 스타가 되지만, 순위보다 중요한 건 오늘 하루를 친구들과 무사히 보냈다는 사실이에요.',
-    highlightTip: '가끔 예상치 못한 행운의 추첨이나 라멘집 우대권이 주어지는 특별한 날도 찾아옵니다.',
-    tableTitle: '마을 생활 자격 및 명예 등급',
+      "토벌 랭킹에 이름을 올리거나 각종 자격증을 취득하면 할 수 있는 일과 즐거움이 늘어납니다. 술을 마시거나 특별한 아르바이트를 하기 위해서도 자격증이 필요할 만큼 현실적이지만, 라멘집 '로우(郎)' 한 그릇과 무차우마 경품 당첨 같은 소박한 행복이 늘 곁에 있어요.",
+    highlightTip: '고된 하루 끝에 쿠리만주 선배처럼 시원하게 "하아~" 하고 들이켜는 한 모금이 최고의 보상입니다.',
+    tableTitle: '먼작귀 세계의 자격과 명예',
     rows: [
-      { grade: '새싹 랭커', task: '첫 토벌 또는 첫 제초 완수', reward: '기념 스탬프', note: '성실한 출발' },
-      { grade: '단짝 모험가', task: '협동 토벌 10회 이상 성공', reward: '간식 교환권', note: '팀워크 보너스' },
-      { grade: '상위 토벌 랭커', task: '고위험 임무 연속 완수', reward: '전용 망토·우선 의뢰', note: '랏코 선배 등급' },
+      { grade: '슈퍼 알바 자격', task: '고난도 접객·매장 업무 수행', reward: '특별 매장 근무', note: '시사 보유 자격' },
+      { grade: '주류·안주 자격', task: '자격 취득 후 당당한 한 잔', reward: '미식 라이프', note: '쿠리만주 애용' },
+      { grade: '토벌 상위 랭커', task: '수많은 고위험 괴이 격파', reward: '랭커 망토·선망', note: '랏코 선배' },
     ],
-  },
-];
-
-export const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: 'scene-meadow',
-    category: 'scene',
-    categoryLabel: '애니 명장면',
-    title: '햇살 가득 클로버 들판 제초',
-    subtitle: '함께 풀을 뽑으며 웃던 오후',
-    description: '파란 하늘 아래서 나란히 앉아 오늘 할 일을 차근차근 해내는 평화로운 한 장면이에요.',
-    imageUrl: '/src/assets/images/scene_meadow_weeding_1795762641998.jpg',
-    meta: '제초 일상 · 명장면 아카이브',
-    toneBg: '#FFF4F7',
-  },
-  {
-    id: 'scene-ramen',
-    category: 'scene',
-    categoryLabel: '애니 명장면',
-    title: '주문 성공! 따뜻한 로우 라멘',
-    subtitle: '용기 내어 주문한 한 그릇의 행복',
-    description: '긴장하던 주문 연습 끝에 김이 모락모락 피어오르는 진한 국물 라멘을 함께 맛보는 순간입니다.',
-    imageUrl: '/src/assets/images/scene_ramen_feast_1795762642504.jpg',
-    meta: '라멘집 에피소드 · 명장면 아카이브',
-    toneBg: '#FFFBEB',
-  },
-  {
-    id: 'scene-picnic',
-    category: 'scene',
-    categoryLabel: '애니 명장면',
-    title: '파자마 파티와 별빛 밤소풍',
-    subtitle: '포근한 잠옷 차림으로 올려다본 밤하늘',
-    description: '은은한 등불과 별빛 아래 둘러앉아 내일의 모험을 속삭이던 동화 같은 밤이에요.',
-    imageUrl: '/src/assets/images/scene_night_picnic_1795762643465.jpg',
-    meta: '파자마 에피소드 · 명장면 아카이브',
-    toneBg: '#F4F1FA',
-  },
-  {
-    id: 'goods-plush',
-    category: 'goods',
-    categoryLabel: '공식 굿즈',
-    title: '복슬복슬 삼총사 미니 키링',
-    subtitle: '가방에 달고 다니는 작은 보물',
-    description: '크림 화이트, 스카이 블루, 버터 옐로우 세 가지 톤이 부드럽게 어우러진 손바닥 크기 인형 키링입니다.',
-    imageUrl: '/src/assets/images/goods_plush_trio_1795762644161.jpg',
-    meta: '봉제 키링 · 위시리스트 인기',
-    toneBg: '#FFF4F7',
-  },
-  {
-    id: 'goods-stationery',
-    category: 'goods',
-    categoryLabel: '공식 굿즈',
-    title: '파스텔 다이어리 스티커 & 문구 세트',
-    subtitle: '하루의 기록을 꾸며주는 문구 콜렉션',
-    description: '도톰한 다이어리와 마스킹 테이프, 아크릴 키링까지 책상 위를 포근하게 채워 주는 세트예요.',
-    imageUrl: '/src/assets/images/goods_stationery_set_1795762643656.jpg',
-    meta: '문구 콜렉션 · 데스크 소품',
-    toneBg: '#F2F9FF',
-  },
-  {
-    id: 'goods-mug',
-    category: 'goods',
-    categoryLabel: '공식 굿즈',
-    title: '귀 달린 도자기 카페 머그컵',
-    subtitle: '따뜻한 우유 한 잔이 어울리는 컵',
-    description: '파스텔 핑크 포인트와 동그란 귀 모양 뚜껑이 매력적인 홈카페용 도자기 머그입니다.',
-    imageUrl: '/src/assets/images/goods_ceramic_mug_1795762644350.jpg',
-    meta: '리빙 굿즈 · 홈카페 시리즈',
-    toneBg: '#FDF8F2',
-  },
-];
-
-export const INITIAL_GUESTBOOK_ENTRIES: GuestbookEntry[] = [
-  {
-    id: 'seed-1',
-    nickname: '포근한구름',
-    favoriteCharacterId: 'hachiware',
-    message: '힘든 날마다 하치와레의 "어떻게든 돼라!" 한마디가 정말 큰 위로가 돼요.',
-    createdAt: '2026-11-25 14:20',
-  },
-  {
-    id: 'seed-2',
-    nickname: '우사기만세',
-    favoriteCharacterId: 'usagi',
-    message: '우라! 야하! 들을 때마다 기운이 솟아요. 자유로운 우사기 최고!',
-    createdAt: '2026-11-26 09:45',
-  },
-  {
-    id: 'seed-3',
-    nickname: '말랑치이',
-    favoriteCharacterId: 'chiikawa',
-    message: '제초 5급 꼭 합격하길 항상 응원하고 있어! 치이카와 파이팅!',
-    createdAt: '2026-11-26 18:10',
   },
 ];

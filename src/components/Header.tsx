@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { href: '#characters', label: '캐릭터 도감' },
+  { href: '#characters', label: '먼작귀 도감' },
   { href: '#worldview', label: '세계관 가이드' },
-  { href: '#gallery', label: '명장면 & 굿즈' },
-  { href: '#guestbook', label: '팬 방명록' },
 ];
 
 export const Header: React.FC = () => {
@@ -23,7 +21,7 @@ export const Header: React.FC = () => {
           href="#top"
           className="font-display text-xl sm:text-2xl tracking-tight text-[#4A3F35] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF8FAB] rounded-lg"
         >
-          치이카와 아카이브
+          먼작귀 아카이브
         </a>
 
         {/* Zone 2: Clean single-line text nav links (Desktop) */}
