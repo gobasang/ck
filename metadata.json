@@ -1,0 +1,6 @@
+{
+  "name": "치이카와 아카이브",
+  "description": "작고 귀여운 녀석들의 작은 세상 — 치이카와 세계관·캐릭터·명장면을 담은 파스텔 동화풍 팬 아카이브",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
